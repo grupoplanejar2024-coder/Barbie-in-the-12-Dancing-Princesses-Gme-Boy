@@ -30,7 +30,6 @@
       overflow: hidden;
     }
 
-    /* Ecrã de Launcher (Cartão 3D) */
     #launcher {
       width: 100%;
       height: 100%;
@@ -131,7 +130,6 @@
       filter: brightness(1.1);
     }
 
-    /* Contentor do Emulador em Ecrã Inteiro */
     #emulator-container {
       display: none;
       width: 100vw;
@@ -153,7 +151,8 @@
     <div class="card-wrapper" id="card-wrapper">
       <div class="game-card">
         <img
-          src="BARBIE-IN-THE-12-DANCING-PRINCESSES-gba_2.jpg"
+          id="cover-img"
+          src="./cover.jpg?v=2"
           alt="Barbie in the 12 Dancing Princesses GBA"
         />
         <div class="gloss" id="gloss"></div>
@@ -171,6 +170,22 @@
   </div>
 
   <script>
+    // Fallback da capa caso o ficheiro no repo tenha outro nome/extensão
+    const coverImg = document.getElementById("cover-img");
+    const coverCandidates = [
+      "./cover.jpg?v=2",
+      "./cover.png?v=2",
+      "./cover.webp?v=2",
+      "./BARBIE-IN-THE-12-DANCING-PRINCESSES-gba_2.jpg"
+    ];
+    let coverIdx = 0;
+    coverImg.addEventListener("error", () => {
+      coverIdx += 1;
+      if (coverIdx < coverCandidates.length) {
+        coverImg.src = coverCandidates[coverIdx];
+      }
+    });
+
     // Efeito 3D tilt + reflexo dinâmico
     const wrapper = document.getElementById("card-wrapper");
     const gloss = document.getElementById("gloss");
@@ -213,14 +228,13 @@
       launcher.style.display = "none";
       emuContainer.style.display = "block";
 
-      // Configurações do EmulatorJS para GBA
       window.EJS_player = "#game";
       window.EJS_core = "gba";
       window.EJS_gameName = "Barbie in the 12 Dancing Princesses";
       window.EJS_color = "#ff4fa3";
       window.EJS_startOnLoaded = true;
       window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
-      window.EJS_gameUrl = "barbie12.gba"; // Alterar se o ficheiro tiver outro nome
+      window.EJS_gameUrl = "./game.gba?v=2";
 
       const script = document.createElement("script");
       script.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
