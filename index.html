@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Digital Nexus - Kubo Touch Style</title>
+    <title>Digital Nexus - Kubo Touch</title>
 
     <style>
         *, *::before, *::after {
@@ -14,7 +14,7 @@
             margin: 0;
             padding: 0;
             width: 100%;
-            min-height: 100%;
+            min-height: 100vh;
             background-color: #121212;
             color: #fff;
             font-family: Arial, sans-serif;
@@ -69,7 +69,7 @@
             cursor: pointer;
         }
 
-        /* Corpo do cartucho (Estilo Digital Nexus) */
+        /* Corpo do cartucho (mesma estrutura do modelo Game Boy Color) */
         .gb-cart-body {
             width: 240px;
             height: 274px;
@@ -137,7 +137,6 @@
             font-size: 7px;
             font-weight: 800;
             margin-left: 3px;
-            color: #818cf8;
         }
 
         /* Rebaixo da etiqueta */
@@ -161,16 +160,16 @@
             overflow: hidden;
             position: relative;
             display: flex;
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            background: #1e1e1e;
             border: 1px solid #0d0e10;
         }
 
-        /* Arte da etiqueta */
+        /* Arte centralizada */
         .gb-sticker-art {
             width: 100%;
             height: 100%;
             position: relative;
-            background: radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.35), transparent 60%), #0f172a;
+            background: radial-gradient(circle at 75% 25%, rgba(99, 102, 241, 0.35), transparent 60%), #14171f;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -181,7 +180,7 @@
         }
 
         .gb-sticker-art svg {
-            width: 85px;
+            width: 82px;
             height: auto;
             margin-bottom: 6px;
         }
@@ -197,7 +196,7 @@
 
         .gb-sticker-sub {
             font-size: 8px;
-            color: #a5b4fc;
+            color: #c7d2fe;
             font-weight: bold;
             margin-top: 3px;
             letter-spacing: 1px;
@@ -214,7 +213,7 @@
             background: linear-gradient(
                 90deg,
                 transparent,
-                rgba(255,255,255,0.28),
+                rgba(255,255,255,0.25),
                 transparent
             );
             transform: skewX(-25deg);
@@ -281,7 +280,7 @@
             margin-bottom: 6px;
         }
 
-        /* Botão principal */
+        /* Botão principal (mesmo estilo do btn-play) */
         .btn-play {
             display: block;
             width: 100%;
@@ -310,7 +309,7 @@
             transform: translateY(0);
         }
 
-        /* Modal / Tela cheia ao clicar */
+        /* Modal / Tela de contato */
         #modal-container {
             display: none;
             position: fixed;
@@ -329,9 +328,9 @@
             width: 100%;
             max-width: 400px;
             background: #1e1e1e;
-            border: 1px solid #444;
+            border: 1px solid #555;
             border-radius: 12px;
-            padding: 25px;
+            padding: 24px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.8);
             text-align: center;
         }
@@ -339,18 +338,19 @@
         .modal-box h2 {
             margin: 0 0 10px 0;
             font-size: 20px;
-            color: #fff;
+            color: #e5e5e5;
         }
 
         .modal-box p {
             font-size: 13px;
             color: #bbb;
-            margin-bottom: 20px;
+            margin: 0 0 18px 0;
+            line-height: 1.5;
         }
 
         .modal-input {
             width: 100%;
-            padding: 12px;
+            padding: 13px 14px;
             border-radius: 8px;
             border: 1px solid #555;
             background: #121212;
@@ -361,10 +361,10 @@
         }
 
         .btn-close {
-            margin-top: 10px;
+            margin-top: 12px;
             background: transparent;
             border: none;
-            color: #888;
+            color: #aaa;
             font-size: 13px;
             cursor: pointer;
         }
@@ -390,7 +390,7 @@
 <body>
 
     <header id="header-bar">
-        <span class="badge">DIGITAL NEXUS</span>
+        <span class="badge">KUBO TOUCH</span>
     </header>
 
     <div id="game-card">
@@ -424,13 +424,11 @@
                                         <stop offset="100%" stop-color="#6366f1" />
                                     </linearGradient>
                                 </defs>
-                                <!-- Cubo Isométrico Central -->
                                 <g transform="translate(50, 48)">
                                     <path d="M0 -24 L30 -9 L0 6 L-30 -9 Z" fill="url(#g1)" />
                                     <path d="M-30 -9 L0 6 L0 36 L-30 21 Z" fill="#4c1d95" />
                                     <path d="M0 6 L30 -9 L30 21 L0 36 Z" fill="#6366f1" />
                                 </g>
-                                <!-- Cubo Flutuante Superior -->
                                 <g transform="translate(50, 18)">
                                     <path d="M0 -12 L15 -4 L0 4 L-15 -4 Z" fill="url(#g2)" />
                                     <path d="M-15 -4 L0 4 L0 19 L-15 11 Z" fill="#0891b2" />
@@ -479,16 +477,16 @@
         </div>
     </div>
 
-    <!-- Tela de Contato (Abre ao clicar no botão) -->
+    <!-- Tela de contato -->
     <div id="modal-container">
         <div class="modal-box">
             <h2>Pronto para elevar sua marca?</h2>
             <p>Insira seu e-mail para receber nossa apresentação e orçamento personalizado.</p>
-            <form onsubmit="event.preventDefault(); alert('Solicitação enviada com sucesso!'); document.getElementById('modal-container').style.display='none';">
+            <form id="contact-form">
                 <input type="email" class="modal-input" placeholder="seu@email.com" required>
                 <button type="submit" class="btn-play">ENVIAR AGORA</button>
             </form>
-            <button class="btn-close" id="close-modal">Voltar</button>
+            <button type="button" class="btn-close" id="close-modal">Voltar</button>
         </div>
     </div>
 
@@ -523,10 +521,20 @@
 
         /* Abrir e fechar tela de contato */
         const modal = document.getElementById('modal-container');
+        const form = document.getElementById('contact-form');
+
         document.getElementById('play-btn').addEventListener('click', () => {
             modal.style.display = 'flex';
         });
+
         document.getElementById('close-modal').addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Solicitação enviada com sucesso!');
+            form.reset();
             modal.style.display = 'none';
         });
     </script>
