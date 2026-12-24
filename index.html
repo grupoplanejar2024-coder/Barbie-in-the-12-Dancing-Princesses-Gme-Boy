@@ -152,7 +152,7 @@
       <div class="game-card">
         <img
           id="cover-img"
-          src="./cover.jpg?v=2"
+          src="./BARBIE-IN-THE-12-DANCING-PRINCESSES-gba_2.jpg"
           alt="Barbie in the 12 Dancing Princesses GBA"
         />
         <div class="gloss" id="gloss"></div>
@@ -170,13 +170,16 @@
   </div>
 
   <script>
-    // Fallback da capa caso o ficheiro no repo tenha outro nome/extensão
+    // Tenta automaticamente os nomes mais prováveis da imagem da capa
     const coverImg = document.getElementById("cover-img");
     const coverCandidates = [
-      "./cover.jpg?v=2",
-      "./cover.png?v=2",
-      "./cover.webp?v=2",
-      "./BARBIE-IN-THE-12-DANCING-PRINCESSES-gba_2.jpg"
+      "./BARBIE-IN-THE-12-DANCING-PRINCESSES-gba_2.jpg",
+      "./BARBIE-IN-THE-12-DANCING-PRINCESSES-gba_2.png",
+      "./BARBIE-IN-THE-12-DANCING-PRINCESSES-gba_2.webp",
+      "./BARBIE-IN-THE-12-DANCING-PRINCESSES-gba.jpg",
+      "./cover.jpg",
+      "./cover.png",
+      "./cover.webp"
     ];
     let coverIdx = 0;
     coverImg.addEventListener("error", () => {
@@ -219,7 +222,7 @@
     }, { passive: true });
     wrapper.addEventListener("touchend", resetTilt);
 
-    // Iniciar EmulatorJS (GBA)
+    // Iniciar EmulatorJS (GBA) apontando exatamente para o ficheiro do repositório
     const playBtn = document.getElementById("play-btn");
     const launcher = document.getElementById("launcher");
     const emuContainer = document.getElementById("emulator-container");
@@ -234,7 +237,7 @@
       window.EJS_color = "#ff4fa3";
       window.EJS_startOnLoaded = true;
       window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
-      window.EJS_gameUrl = "./game.gba?v=2";
+      window.EJS_gameUrl = "./Barbie%20in%20the%2012%20Dancing%20Princesses%20(USA).gba";
 
       const script = document.createElement("script");
       script.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
